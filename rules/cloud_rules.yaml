@@ -1,0 +1,14 @@
+rules:
+- {id: CLOUD-001, title: Console brute-force login, severity: High, mitre_attack: T1110.001,
+   condition: {eventName: ConsoleLogin, errorMessage: Failed authentication},
+   threshold: {count: 5, window_minutes: 5}}
+- {id: CLOUD-002, title: Root account console login, severity: Critical, mitre_attack: T1078.004,
+   condition: {eventName: ConsoleLogin, userType: Root}}
+- {id: CLOUD-003, title: AdministratorAccess attached, severity: Critical, mitre_attack: T1098,
+   condition: {eventName: AttachUserPolicy}, contains: AdministratorAccess}
+- {id: CLOUD-004, title: CloudTrail logging stopped, severity: Critical, mitre_attack: T1562.008,
+   condition: {eventName: StopLogging}}
+- {id: CLOUD-005, title: Public S3 bucket ACL, severity: High, mitre_attack: T1530,
+   condition: {eventName: PutBucketAcl}, contains: public-read}
+- {id: CLOUD-006, title: SSH open to the internet, severity: Medium, mitre_attack: T1562.007,
+   condition: {eventName: AuthorizeSecurityGroupIngress}, contains: 0.0.0.0/0}

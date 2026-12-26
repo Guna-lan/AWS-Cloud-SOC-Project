@@ -1,0 +1,4 @@
+allow:
+- userName: ci-deploy-bot
+  cidr: 203.0.113.0/24
+  rules: [CLOUD-003, CLOUD-006]

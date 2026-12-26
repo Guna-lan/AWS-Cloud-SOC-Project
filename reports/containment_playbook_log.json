@@ -1,0 +1,32 @@
+[
+  {
+    "ticket": "INC-001",
+    "rule_id": "CLOUD-001",
+    "action": "Block source IP in AWS WAF / NACL",
+    "mode": "dry-run"
+  },
+  {
+    "ticket": "INC-002",
+    "rule_id": "CLOUD-002",
+    "action": "Secure root: rotate password, check MFA",
+    "mode": "dry-run"
+  },
+  {
+    "ticket": "INC-003",
+    "rule_id": "CLOUD-003",
+    "action": "Detach AdministratorAccess from the user",
+    "mode": "dry-run"
+  },
+  {
+    "ticket": "INC-004",
+    "rule_id": "CLOUD-004",
+    "action": "Re-enable CloudTrail logging",
+    "mode": "dry-run"
+  },
+  {
+    "ticket": "INC-005",
+    "rule_id": "CLOUD-005",
+    "action": "Enable S3 Block Public Access",
+    "mode": "dry-run"
+  }
+]
