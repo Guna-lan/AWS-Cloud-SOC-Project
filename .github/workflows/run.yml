@@ -1,0 +1,43 @@
+name: Run SOC project
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Setup
+        run: python3 setup_project.py && pip install -r requirements.txt
+      - name: 01 Folders
+        run: ls
+      - name: 02 Sample event
+        run: |
+          python3 generator/simulate_cloudtrail.py
+          grep -B14 -A12 '"policyArn".*Admin' logs/simulated_cloudtrail.json | tail -27
+      - name: 03 Simulator
+        run: python3 generator/simulate_cloudtrail.py
+      - name: 04 Rules
+        run: cat rules/cloud_rules.yaml
+      - name: 05 Validate
+        run: python3 engine/siem_engine.py --validate-only
+      - name: 06 Detection
+        run: python3 engine/siem_engine.py
+      - name: 07 Triage
+        run: python3 engine/triage.py
+      - name: 08 Tuning
+        run: python3 engine/siem_engine.py --compare
+      - name: 09 SOC report
+        run: python3 engine/soc_report.py
+      - name: 10 Response
+        run: python3 engine/soc_responder.py
+      - name: Save results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A -- . ':!**/__pycache__/**'
+          git commit -m "Add project files and results" || exit 0
+          git push
